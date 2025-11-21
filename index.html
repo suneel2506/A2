@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>To-Do List</title>
+<style>
+  :root {
+    --neon: #29aaff;
+    --bg: #0a0f1a;
+  }
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    padding: 40px;
+  }
+  .app {
+    width: 100%;
+    max-width: 420px;
+  }
+  h1 {
+    text-align: center;
+    color: var(--neon);
+    text-shadow: 0 0 10px var(--neon);
+  }
+  .inputBox {
+    display: flex;
+    gap: 10px;
+  }
+  input {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    background: #111826;
+    color: #fff;
+    outline: none;
+    box-shadow: 0 0 8px #000;
+  }
+  button {
+    padding: 12px 20px;
+    background: var(--neon);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    color: #000;
+    transition: 0.25s;
+  }
+  button:hover {
+    box-shadow: 0 0 12px var(--neon), 0 0 20px var(--neon);
+  }
+  input:hover{
+        box-shadow: 0 0 12px var(--neon), 0 0 20px var(--neon);
+
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 25px;
+  }
+  li {
+    background: #111826;
+    padding: 14px;
+    margin-bottom: 12px;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid transparent;
+    transition: 0.25s;
+    opacity: 0;
+    transform: translateY(10px);
+    animation: fadeIn 0.35s forwards;
+  }
+  li:hover {
+    border-color: var(--neon);
+    box-shadow: 0 0 10px var(--neon);
+  }
+  .remove {
+    cursor: pointer;
+    color: var(--neon);
+    font-weight: bold;
+  }
+  @keyframes fadeIn {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .fadeOut {
+    animation: fadeOut 0.3s forwards;
+  }
+  @keyframes fadeOut {
+    to {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="app">
+    <h1>Neon To-Do</h1>
+
+    <div class="inputBox">
+      <input id="taskInput" placeholder="Add a task..." />
+      <button id="addBtn">Add</button>
+    </div>
+
+    <ul id="taskList"></ul>
+  </div>
+
+<script>
+  const input = document.getElementById("taskInput");
+  const addBtn = document.getElementById("addBtn");
+  const list = document.getElementById("taskList");
+
+  function addTask() {
+    const text = input.value.trim();
+    if (!text) return;
+
+    const li = document.createElement("li");
+    li.innerHTML = `${text} <span class="remove">✖</span>`;
+
+    li.querySelector(".remove").onclick = () => removeTask(li);
+
+    list.appendChild(li);
+    input.value = "";
+  }
+
+  function removeTask(li) {
+    li.classList.add("fadeOut");
+    setTimeout(() => li.remove(), 300);
+  }
+
+  addBtn.onclick = addTask;
+  input.addEventListener("keypress", e => e.key === "Enter" && addTask());
+</script>
+</body>
+</html>
